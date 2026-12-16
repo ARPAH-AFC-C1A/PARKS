@@ -19,7 +19,7 @@ In the “ParkServe” data, there are three tiers of “completeness:”
 | 100 most populous U.S. cities                    | Complete      | Annually                   | 92,506 (59.9%)* |
 | Urban areas outside the 100 most populous cities | Near-complete | Monthly, if edit suggested | 61,881 (40.1%)* |
 | Non-urban areas                                  | None          | Not Updated                | 146 (<0.1%)     |
-* Note: estimates are based on 100 cities with highest number of parks, and may differ from ParkServe’s internal calculations. 
+*Note: estimates are based on 100 cities with highest number of parks, and may differ from ParkServe’s internal calculations. 
 
 # 3. Measuring Parks
 
