@@ -66,14 +66,29 @@ populous_cities %>%
 
 # parks in 43 cities that matched, or 57 next highest park values (this is an approximation)
 parks_urban <- parks %>%
+  as.data.frame() %>%
   group_by(Park_Urban) %>%
-  mutate(n = n())
+  mutate(n = n()) %>%
+  ungroup() 
 
 parks_urban %<>%
   select(Park_Urban, n) %>%
   distinct() %>%
-  arrange(n)
+  arrange(desc(n))
 
+# calculate share of parks in cities with top 100 parks 
+parks_urban %<>%
+  slice(1:100)
 
+# number of parks
+sum(parks_urban$n)
+# percent
+sum(parks_urban$n)/nrow(parks)
+
+# number of parks outside top 100 
+nrow(parks) -sum(parks_urban$n)
+
+# percent
+(nrow(parks) -sum(parks_urban$n))/nrow(parks)
 
   
