@@ -10,6 +10,7 @@ library(ggplot2)
 library(tidyverse)
 library(magrittr)
 library(janitor)
+library(readxl)
 
 setwd("/Users/tylermcdaniel/Library/CloudStorage/GoogleDrive-tylermc@stanford.edu/My Drive/ARPA-H/data/parks")
 
@@ -49,5 +50,30 @@ service_areas_clean %<>%
 
 # save clean file as .geojson
 st_write(service_areas_clean, "clean_data/service_areas_clean.geojson")
+
+
+## summary statistics
+# parks not in urban areas
+table(is.na(parks$Park_Urban))
+
+# 100 most populous cities updated annually
+populous_cities <- read_xlsx("raw_data/Acreage_Park_System_Highlights_WEB_DATA_TABLES_City_Park_Facts_2026.xlsx", 
+                            sheet = "City Population Stats",
+                            skip = 5)
+
+populous_cities %>% 
+  filter(`City Name` %in% parks$Park_Urban)
+
+# parks in 43 cities that matched, or 57 next highest park values (this is an approximation)
+parks_urban <- parks %>%
+  group_by(Park_Urban) %>%
+  mutate(n = n())
+
+parks_urban %<>%
+  select(Park_Urban, n) %>%
+  distinct() %>%
+  arrange(n)
+
+
 
   
